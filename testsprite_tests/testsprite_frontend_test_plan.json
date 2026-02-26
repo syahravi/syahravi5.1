@@ -1,0 +1,703 @@
+[
+  {
+    "id": "TC001",
+    "title": "Switch to Indonesian instantly without page reload",
+    "description": "Verifies clicking ID switches visible UI text to Indonesian immediately and the user stays on the same page.",
+    "category": "Language Toggle",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /"
+      },
+      {
+        "type": "action",
+        "description": "Click on \"ID\" button"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify element \"selected language indicator\" is visible"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify URL contains \"/\""
+      },
+      {
+        "type": "assertion",
+        "description": "Verify text \"Tentang\" is visible"
+      }
+    ]
+  },
+  {
+    "id": "TC002",
+    "title": "Switch to English instantly without page reload",
+    "description": "Verifies clicking EN switches visible UI text to English immediately and the user stays on the same page.",
+    "category": "Language Toggle",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /"
+      },
+      {
+        "type": "action",
+        "description": "Click on \"EN\" button"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify element \"selected language indicator\" is visible"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify URL contains \"/\""
+      },
+      {
+        "type": "assertion",
+        "description": "Verify text \"About\" is visible"
+      }
+    ]
+  },
+  {
+    "id": "TC003",
+    "title": "Toggling language does not cause layout shift in the hero/CTA area",
+    "description": "Verifies key above-the-fold elements remain visible and stable when switching languages.",
+    "category": "Language Toggle",
+    "priority": "Medium",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify element \"primary CTA button\" is visible"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify element \"hero heading\" is visible"
+      },
+      {
+        "type": "action",
+        "description": "Click on \"EN\" button"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify element \"primary CTA button\" is visible"
+      },
+      {
+        "type": "action",
+        "description": "Click on \"ID\" button"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify element \"primary CTA button\" is visible"
+      }
+    ]
+  },
+  {
+    "id": "TC004",
+    "title": "Repeated toggling stays responsive and keeps controls visible",
+    "description": "Verifies the toggle can be used repeatedly without breaking the UI and both options remain available.",
+    "category": "Language Toggle",
+    "priority": "Medium",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /"
+      },
+      {
+        "type": "action",
+        "description": "Click on \"EN\" button"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify text \"About\" is visible"
+      },
+      {
+        "type": "action",
+        "description": "Click on \"ID\" button"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify text \"Tentang\" is visible"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify element \"language toggle\" is visible"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify element \"EN\" is visible"
+      }
+    ]
+  },
+  {
+    "id": "TC005",
+    "title": "Hero renders with avatar, name, role, and narrative on initial load",
+    "description": "Verifies the hero section is visible and shows the primary identity elements on the home page.",
+    "category": "Hero Section",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify element \"Hero\" is visible"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify element \"Avatar\" is visible"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify element \"Name\" is visible"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify element \"Role\" is visible"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify element \"Narrative\" is visible"
+      }
+    ]
+  },
+  {
+    "id": "TC006",
+    "title": "Toggle language to English updates the hero narrative immediately",
+    "description": "Verifies switching the language to EN changes the visible hero narrative text without requiring a reload.",
+    "category": "Hero Section",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify element \"Hero narrative\" is visible"
+      },
+      {
+        "type": "action",
+        "description": "Click on \"EN\" language toggle"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify element \"Hero narrative\" is visible"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify text \"EN\" is visible"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify element \"Hero name\" is visible"
+      }
+    ]
+  },
+  {
+    "id": "TC007",
+    "title": "Toggle language to Indonesian updates the hero narrative immediately",
+    "description": "Verifies switching the language to ID changes the visible hero narrative text without requiring a reload.",
+    "category": "Hero Section",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /"
+      },
+      {
+        "type": "action",
+        "description": "Click on \"ID\" language toggle"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify text \"ID\" is visible"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify element \"Hero narrative\" is visible"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify element \"Hero role\" is visible"
+      }
+    ]
+  },
+  {
+    "id": "TC008",
+    "title": "Language toggle is reversible (ID -> EN) and narrative updates both times",
+    "description": "Verifies the narrative can be switched between languages repeatedly and remains visible after each change.",
+    "category": "Hero Section",
+    "priority": "Medium",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /"
+      },
+      {
+        "type": "action",
+        "description": "Click on \"ID\" language toggle"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify text \"ID\" is visible"
+      },
+      {
+        "type": "action",
+        "description": "Click on \"EN\" language toggle"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify text \"EN\" is visible"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify element \"Hero narrative\" is visible"
+      }
+    ]
+  },
+  {
+    "id": "TC009",
+    "title": "Hero identity elements remain present after language toggling",
+    "description": "Verifies avatar, name, and role stay visible and do not disappear when the language is changed.",
+    "category": "Hero Section",
+    "priority": "Medium",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify element \"Avatar\" is visible"
+      },
+      {
+        "type": "action",
+        "description": "Click on \"EN\" language toggle"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify element \"Avatar\" is visible"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify element \"Name\" is visible"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify element \"Role\" is visible"
+      }
+    ]
+  },
+  {
+    "id": "TC010",
+    "title": "Clicking Primary CTA attempts to open email via mailto",
+    "description": "Verifies that clicking the Primary CTA triggers a mailto navigation attempt, indicated by a mailto URL or visible browser handling behavior.",
+    "category": "Primary CTA Button",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify element \"Primary CTA button\" is visible"
+      },
+      {
+        "type": "action",
+        "description": "Click the Primary CTA button"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify URL contains \"mailto:\""
+      },
+      {
+        "type": "assertion",
+        "description": "Verify text \"Contact\" is visible"
+      }
+    ]
+  },
+  {
+    "id": "TC011",
+    "title": "Keyboard access: Primary CTA can be focused and activated with Enter",
+    "description": "Verifies the Primary CTA is accessible via keyboard focus and can be activated using the Enter key.",
+    "category": "Primary CTA Button",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify element \"Primary CTA button\" is visible"
+      },
+      {
+        "type": "action",
+        "description": "Press Tab"
+      },
+      {
+        "type": "action",
+        "description": "Press Tab"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify element \"Primary CTA button\" is visible"
+      },
+      {
+        "type": "action",
+        "description": "Press Enter"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify URL contains \"mailto:\""
+      }
+    ]
+  },
+  {
+    "id": "TC012",
+    "title": "No-mail-client scenario: clicking CTA results in no visible app launch but page remains usable",
+    "description": "Verifies that if the environment does not open a mail client, clicking the CTA does not break the page and the user can still see contact context on-page.",
+    "category": "Primary CTA Button",
+    "priority": "Low",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify element \"Primary CTA button\" is visible"
+      },
+      {
+        "type": "action",
+        "description": "Click the Primary CTA button"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify element \"Primary CTA button\" is visible"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify text \"Contact\" is visible"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify element \"Link list\" is visible"
+      }
+    ]
+  },
+  {
+    "id": "TC013",
+    "title": "Link List renders expected link cards on the main page",
+    "description": "Verifies the Link List is visible on the home page and key links are present as clickable items.",
+    "category": "Link List",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify text \"Portfolio\" is visible"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify text \"Writing\" is visible"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify text \"Projects\" is visible"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify element \"Portfolio\" link is visible"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify element \"Writing\" link is visible"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify element \"Projects\" link is visible"
+      }
+    ]
+  },
+  {
+    "id": "TC014",
+    "title": "Text Card displays after the link list and shows content in the current language (EN default)",
+    "description": "Verifies the Text Card section is reachable after the links and displays readable content in the current language.",
+    "category": "Text Card",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to \"/\""
+      },
+      {
+        "type": "assertion",
+        "description": "Verify page title contains \"Syahravi\""
+      },
+      {
+        "type": "action",
+        "description": "Scroll to the link list section"
+      },
+      {
+        "type": "action",
+        "description": "Scroll to the Text Card section after the links"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify element \"Text Card\" is visible"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify text \"\" is visible"
+      }
+    ]
+  },
+  {
+    "id": "TC015",
+    "title": "Text Card remains non-clickable (no navigation) when clicked",
+    "description": "Verifies clicking a Text Card does not navigate away and the user remains on the same page.",
+    "category": "Text Card",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to \"/\""
+      },
+      {
+        "type": "assertion",
+        "description": "Verify URL contains \"/\""
+      },
+      {
+        "type": "action",
+        "description": "Scroll to the Text Card section after the links"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify element \"Text Card\" is visible"
+      },
+      {
+        "type": "action",
+        "description": "Click on the Text Card"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify URL contains \"/\""
+      }
+    ]
+  },
+  {
+    "id": "TC016",
+    "title": "Text Card is visually distinguishable from link items (not styled as a link)",
+    "description": "Verifies the Text Card does not present as a typical link item and appears as a calm text block.",
+    "category": "Text Card",
+    "priority": "Medium",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to \"/\""
+      },
+      {
+        "type": "action",
+        "description": "Scroll to the link list section"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify element \"Link list\" is visible"
+      },
+      {
+        "type": "action",
+        "description": "Scroll to the Text Card section after the links"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify element \"Text Card\" is visible"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify element \"Text Card link indicator\" is not visible"
+      }
+    ]
+  },
+  {
+    "id": "TC017",
+    "title": "Text Card content is present and not empty",
+    "description": "Verifies the Text Card renders meaningful visible text (not blank) after the link list.",
+    "category": "Text Card",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to \"/\""
+      },
+      {
+        "type": "action",
+        "description": "Scroll to the Text Card section after the links"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify element \"Text Card\" is visible"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify text \" \" is visible"
+      },
+      {
+        "type": "action",
+        "description": "Scroll to the end of the Text Card content"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify element \"Text Card content\" is visible"
+      }
+    ]
+  },
+  {
+    "id": "TC018",
+    "title": "Language toggle updates Text Card content to Indonesian",
+    "description": "Verifies switching language updates the Text Card content to the Indonesian version.",
+    "category": "Text Card",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to \"/\""
+      },
+      {
+        "type": "action",
+        "description": "Click on the language toggle"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify text \"ID\" is visible"
+      },
+      {
+        "type": "action",
+        "description": "Scroll to the Text Card section after the links"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify element \"Text Card\" is visible"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify element \"Text Card Indonesian content\" is visible"
+      }
+    ]
+  },
+  {
+    "id": "TC019",
+    "title": "Language toggle back to English updates Text Card content accordingly",
+    "description": "Verifies switching from Indonesian back to English updates the Text Card content back to English.",
+    "category": "Text Card",
+    "priority": "Medium",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to \"/\""
+      },
+      {
+        "type": "action",
+        "description": "Click on the language toggle"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify text \"ID\" is visible"
+      },
+      {
+        "type": "action",
+        "description": "Click on the language toggle"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify text \"EN\" is visible"
+      },
+      {
+        "type": "action",
+        "description": "Scroll to the Text Card section after the links"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify element \"Text Card English content\" is visible"
+      }
+    ]
+  },
+  {
+    "id": "TC020",
+    "title": "Regression guard: Text Card should not behave like an anchor link",
+    "description": "Detects regression where the Text Card becomes clickable and causes navigation away from the main page.",
+    "category": "Text Card",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to \"/\""
+      },
+      {
+        "type": "action",
+        "description": "Scroll to the Text Card section after the links"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify element \"Text Card\" is visible"
+      },
+      {
+        "type": "action",
+        "description": "Click on the Text Card"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify URL contains \"/\""
+      },
+      {
+        "type": "assertion",
+        "description": "Verify element \"Text Card\" is visible"
+      }
+    ]
+  },
+  {
+    "id": "TC021",
+    "title": "All social icons are visible together as a row on the main page",
+    "description": "Verifies the full social icon row renders with the expected set of icons.",
+    "category": "Social Icon Row",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify element \"Social icon row\" is visible"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify element \"GitHub social icon\" is visible"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify element \"LinkedIn social icon\" is visible"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify element \"Instagram social icon\" is visible"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify element \"YouTube social icon\" is visible"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify element \"Email social icon\" is visible"
+      }
+    ]
+  }
+]

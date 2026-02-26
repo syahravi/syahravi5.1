@@ -1,0 +1,18 @@
+{
+  "status": "commited",
+  "type": "frontend",
+  "scope": "codebase",
+  "localEndpoint": "http://localhost:3000",
+  "executionArgs": {
+    "projectName": "syahravi-biolink",
+    "projectPath": "D:\\Documents\\Work\\Js\\syahravi-biolink",
+    "testIds": [],
+    "additionalInstruction": "",
+    "serverMode": "production",
+    "envs": {
+      "API_KEY": "sk-user-Bz28Rl8ACSWvG7Ovedj9ODuV5zTyXXx1ogkka5_C_h3rGnod2vO1UitO2F5sDZ74LUmjzKurKP1r4ifuAAajnIXOQIw0maljB7VfmiA6DcQsiNP6-qepvreHjWRxutkaQOI"
+    }
+  },
+  "serverPort": 65049,
+  "proxy": "http://2f2d03a4-df99-4139-a5d0-f9ba5ad48973:5gdnLRaCXK1w790O5FeeSpGH0hBtKAxL@tun.testsprite.com:8080"
+}
