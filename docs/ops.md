@@ -147,10 +147,10 @@ SECTION D — REVIEW CHECKLIST
 - Social icons secondary?
 - Language persists?
 - No console errors?
-- Lighthouse ≥ 95?
+- Lighthouse ≥ 95? (testsprite mcp)
 
 ==================================================
-SECTION E — TEST CASES
+SECTION E — TEST CASES (testsprite mcp)
 ==================================================
 
 [TC-001] Theme matches day  
